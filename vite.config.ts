@@ -28,6 +28,10 @@ export default defineConfig(({ mode }) => {
         alias: {
           '@': path.resolve(__dirname, '.'),
         }
-      }
+      },
+      test: {
+        // .claude/ holds git worktrees, which run their own tests
+        exclude: ['**/node_modules/**', '**/.git/**', '.claude/**'],
+      },
     };
 });
